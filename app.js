@@ -927,7 +927,11 @@ function applyHash() {
   if (!S.cityDataReady && /^#(?:play|quiz|where|watch)(?:[\/]|$)/i.test(location.hash)) { reportCityDataError(S.cityDataError); return; }
   let raw;
   if (location.hash.length > 4096) { inputNotice('This link is too long. Choose a country or use search.'); return; }
-  try { raw = decodeURIComponent((location.hash || '').slice(1)).trim(); }
+  try {
+  raw = /^\/watch\/?$/i.test(location.pathname)
+    ? 'watch'
+    : decodeURIComponent((location.hash || '').slice(1)).trim();
+}
   catch (_) { inputNotice('This link is not valid. Choose a country or use search.'); return; }
   if (!raw) return;
   // #stream / #watch launches the ambient feed straight away (second monitor, TV)
