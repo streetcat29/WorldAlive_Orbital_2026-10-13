@@ -2,6 +2,7 @@
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^watch/?$ /index.html [L]
 # v1 → v2 section renames (keep 12 months)
 RewriteRule ^country/(.*)$ /countries/$1 [R=301,L]
 RewriteRule ^city/(.*)$    /cities/$1 [R=301,L]
