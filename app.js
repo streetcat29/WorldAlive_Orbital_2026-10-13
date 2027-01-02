@@ -924,7 +924,7 @@ function tick() {
 /* ═══════════════════════════ PANEL ═══════════════════════════ */
 let panelRequest = 0;
 function applyHash() {
-  if (!S.cityDataReady && /^#(?:play|quiz|where|watch)(?:[\/]|$)/i.test(location.hash)) { reportCityDataError(S.cityDataError); return; }
+  if (!S.cityDataReady && /^#(?:play|daily|quiz|where|watch)(?:[\/]|$)/i.test(location.hash)) { reportCityDataError(S.cityDataError); return; }
   let raw;
   if (location.hash.length > 4096) { inputNotice('This link is too long. Choose a country or use search.'); return; }
   try {
@@ -950,6 +950,10 @@ function applyHash() {
     if (m) window.WPGAME.openQuiz({ room: m[1].toUpperCase() });
     else if (/party$/i.test(raw)) window.WPGAME.openQuiz({ party: true });
     else window.WPGAME.openQuiz({ random: /new$/i.test(raw) });
+    return;
+  }
+  if (/^daily$/i.test(raw)) {
+    if (window.WPGAME) window.WPGAME.open({ daily: true });
     return;
   }
   // #play opens the game (country pages link here)
@@ -1412,7 +1416,7 @@ function wireUI() {
   $('modeSwitch').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     S.mode = b.dataset.mode;
-    [...$('modeSwitch').children].forEach(x => x.classList.toggle('active', x === b));
+    [...$('modeSwitch').children].forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', String(x === b)); });
     paintMap();
     renderRanks();          // the sidebar tables belong to the mode as well
   };
@@ -1533,7 +1537,7 @@ function setMode(m) {
   if (!MODES[m]) return;
   S.mode = m;
   const sw = $('modeSwitch');
-  if (sw) [...sw.children].forEach(x => x.classList.toggle('active', x.dataset.mode === m));
+  if (sw) [...sw.children].forEach(x => { x.classList.toggle('active', x.dataset.mode === m); x.setAttribute('aria-selected', String(x.dataset.mode === m)); });
   paintMap();
   if (S.data && $('rankSwitch')) renderRanks();   // keep the sidebar in step
 }

@@ -42,7 +42,7 @@
   function shell() {
     return `
       <div class="tl-row">
-        <button class="tl-btn" id="tlPlay" title="Play (space)">▶</button>
+        <button class="tl-btn" id="tlPlay" aria-label="Play timeline" title="Play (space)">▶</button>
         <div class="tl-year" id="tlYear">—</div>
         <div class="tl-slider"><input type="range" id="tlRange" min="1800" max="2100" step="1" value="2025" aria-label="Year">
           <div class="tl-ticks"><span>1800</span><span>1850</span><span>1900</span><span>1950</span><span class="now">now</span><span>2050</span><span>2100</span></div></div>
@@ -56,7 +56,7 @@
     const wp = W(), y = T.year, C = wp.S.data.countries;
     el('tlYear').textContent = y;
     const w = world(y);
-    el('tlWorld').textContent = w == null ? '—' : int(w);
+    el('tlWorld').textContent = w == null ? '—' : y < 1950 ? '≈ ' + (w / 1e9).toFixed(2) + ' billion' : int(w);
     el('tlSrc').textContent = source(y) + (y === 2025 || y === 2024 ? ' · live counter above uses World Bank' : '');
     const rows = Object.keys(T.data.countries).map(iso => [iso, value(iso, y)]).filter(x => x[1] != null && C[x[0]])
       .sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -75,10 +75,12 @@
   function play() {
     if (T.timer) return pause();
     el('tlPlay').textContent = '❚❚';
+    el('tlPlay').setAttribute('aria-label', 'Pause timeline');
+    el('tlPlay').title = 'Pause (space)';
     if (T.year >= 2100) setYear(1800);
     T.timer = setInterval(() => { if (T.year >= 2100) return pause(); setYear(T.year + (T.year < 1950 ? 5 : 1)); }, T.speed);
   }
-  function pause() { clearInterval(T.timer); T.timer = null; const b = el('tlPlay'); if (b) b.textContent = '▶'; }
+  function pause() { clearInterval(T.timer); T.timer = null; const b = el('tlPlay'); if (b) { b.textContent = '▶'; b.setAttribute('aria-label', 'Play timeline'); b.title = 'Play (space)'; } }
 
   function open(y) {
     const ticket = ++generation; pause();
@@ -86,6 +88,7 @@
     let wrap = el('tlWrap');
     if (!wrap) { wrap = document.createElement('div'); wrap.id = 'tlWrap'; wrap.className = 'tlwrap'; const stage = el('mapStage'); stage.parentNode.insertBefore(wrap, stage.nextSibling); }
     wrap.hidden = false; wrap.innerHTML = '<div class="tl-row"><div class="tl-year">...</div><div class="tl-world"><em>loading 1800→2100 series</em></div></div>';
+    if (!T.on) T.previousMode = wp.S.mode;
     T.on = true; document.body.classList.add('tl-on');
     const tb = el('btnTime'); if (tb) tb.classList.add('active');
     load().then(() => {
@@ -96,19 +99,23 @@
       el('tlPlay').onclick = play;
       el('tlNow').onclick = close;
       setYear(y || 1900);
-    }).catch(e => { if (!T.on || ticket !== generation) return; wrap.innerHTML = `<div class="tl-row"><div class="tl-world"><em>Could not load the timeline (${esc(e.message)}).</em></div><button class="tl-btn ghost" id="tlNow">✕</button></div>`; el('tlNow').onclick = close; });
+    }).catch(e => { if (!T.on || ticket !== generation) return; wrap.innerHTML = `<div class="tl-row"><div class="tl-world"><em>Could not load the timeline (${esc(e.message)}).</em></div><button class="tl-btn ghost" id="tlNow" aria-label="Close timeline">✕</button></div>`; el('tlNow').onclick = close; });
   }
   function close() {
     generation++; pause(); T.on = false; T.year = null;
     const wrap = el('tlWrap'); if (wrap) { wrap.hidden = true; wrap.innerHTML = ''; }
     document.body.classList.remove('tl-on');
     const tb = el('btnTime'); if (tb) tb.classList.remove('active');
-    const wp = W(); wp.S.year = null; wp.repaint();
+    const wp = W(); wp.S.year = null;
+    if (wp.S.mode === 'pop' && T.previousMode) wp.setMode(T.previousMode);
+    T.previousMode = null;
+    wp.repaint();
     if (/^#time/.test(location.hash)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   }
 
   document.addEventListener('keydown', e => {
-    if (!T.on || !T.data) return;
+    if (!T.on || !T.data || e.defaultPrevented) return;
+    if (e.key !== 'Escape' && (e.target.isContentEditable || /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName))) return;
     if (e.key === 'Escape') close();
     else if (e.key === ' ') { e.preventDefault(); play(); }
     else if (e.key === 'ArrowLeft') { pause(); setYear(T.year - 1); }

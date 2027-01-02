@@ -103,10 +103,10 @@
     </div></div></div>
     <div class="mapbar">
       <div class="segmented" id="modeSwitch" role="tablist">
-        <button class="active" data-mode="pop"     role="tab">Population</button>
-        <button                data-mode="growth"  role="tab">Growth&nbsp;rate</button>
-        <button                data-mode="density" role="tab">Density</button>
-        <button                data-mode="age"     role="tab">Ageing&nbsp;65+</button>
+        <button class="active" data-mode="pop"     role="tab" aria-selected="true">Population</button>
+        <button                data-mode="growth"  role="tab" aria-selected="false">Growth&nbsp;rate</button>
+        <button                data-mode="density" role="tab" aria-selected="false">Density</button>
+        <button                data-mode="age"     role="tab" aria-selected="false">Ageing&nbsp;65+</button>
       </div>
       <div class="mapctl">
         <button class="ghost" id="btnNames" title="Toggle country names">
@@ -151,7 +151,7 @@
   <a class="sn quiz" href="#quiz" id="navQuiz"><span class="sn-ico">🧠</span><span><b>Humanity quiz</b><em>solo, party (up to 8) or challenge room</em></span></a>
 </nav></details>
 
-<div class="pv-session"><div class="sess-pill" id="sessWrap" hidden><span><b id="sessBorn">—</b> babies born</span><span><b id="sessNet">—</b> net change</span><span class="fine">in your <b id="sessTime">—</b> here</span></div></div><section class="quality-section" id="quality-home-learning"><p class="sf-summary" data-sf-summary="world" data-sf-source="World Bank"><strong>World population: 8,215,424,893 people in 2025.</strong> This is the annual World Bank snapshot in <a href="/data/world.json?v=65aa95da6b55">world.json</a>. The moving counters project annual data forward; they are modeled estimates, not real-time observations or a live census.</p><p class="quality-meta">POPULATION EXPLAINED · TOOLS WITH CONTEXT</p><h2>Not just a number. Understand what changed.</h2><p>Explore annual population estimates, test your intuition and understand why two sources can give different answers. The moving counters are models, not a live census.</p><div class="quality-paths"><article><h3>Start with a question</h3><p>What does a live counter actually measure?</p><a href="/learn/live-population-counters/">Follow a worked example →</a></article><article><h3>Challenge a familiar comparison</h3><p>Why is Sydney's urban-centre figure smaller than another Sydney record?</p><a href="/learn/urban-and-administrative-population/">Look at the boundaries →</a></article><article><h3>Make a discovery yours</h3><p>Try one short challenge, then read the explanation behind a surprising answer.</p><a href="/play/">Choose a learning experience →</a></article></div><p><a href="/learn/">All six guides</a> · <a href="/updates/">What was reviewed</a> · <a href="/editorial/">How content is checked</a></p></section>
+<div class="pv-session"><div class="sess-pill" id="sessWrap" hidden><span><b id="sessBorn">—</b> babies born</span><span><b id="sessNet">—</b> net change</span><span class="fine">in your <b id="sessTime">—</b> here</span></div></div><section class="quality-section" id="quality-home-learning"><p class="sf-summary" data-sf-summary="world" data-sf-source="World Bank"><strong>World population: 8,215,424,893 people in 2025.</strong> This is the annual World Bank snapshot in <a href="/data/world.json?v=65aa95da6b55">world.json</a>. The moving counters project annual data forward; they are modeled estimates, not real-time observations or a live census.</p><p class="quality-meta">POPULATION EXPLAINED · TOOLS WITH CONTEXT</p><h2>Not just a number. Understand what changed.</h2><p>Explore annual population estimates, test your intuition and understand why two sources can give different answers. The moving counters are models, not a live census.</p><div class="quality-paths"><article><h3>Start with a question</h3><p>What does a live counter actually measure?</p><a href="/learn/live-population-counters/">Follow a worked example →</a></article><article><h3>Challenge a familiar comparison</h3><p>Why is Sydney's urban-centre figure smaller than another Sydney record?</p><a href="/learn/urban-and-administrative-population/">Look at the boundaries →</a></article><article><h3>Make a discovery yours</h3><p>Try one short challenge, then read the explanation behind a surprising answer.</p><a href="/play/">Choose a learning experience →</a></article></div><p><a href="/learn/">All six guides</a> · <a href="/teachers/">Free geography worksheets</a> · <a href="/updates/">What was reviewed</a> · <a href="/editorial/">How content is checked</a></p></section>
   <!-- Fills the ~376px of dead column that sat left of the sidebar's lower half,
        and gives a first-time visitor a way to reach a human. -->
   <section class="infoband two">
@@ -174,8 +174,8 @@
   <!-- SIDEBAR -->
   <aside class="side"><section class="hero-strip" id="wa-intro" aria-labelledby="wa-title">
   <div class="hs-copy"><p class="wa-eyebrow">The world's data, made personal</p><h2 id="wa-title">Your planet.<br><em>A little closer.</em></h2><p>Explore the human planet. Or start with one year—yours.</p></div>
-  <form class="hs-form" id="heroYear" autocomplete="off"><label class="sr-only" for="heroYearInput">Your birth year</label><input id="heroYearInput" name="year" type="number" inputmode="numeric" min="1960" max="2026" placeholder="1990" aria-describedby="wa-title"><button class="wa-action primary" type="submit">Show my world →</button></form>
-  <a class="hs-quiet" id="wa-daily" href="#play">Today's challenge</a>
+  <form class="hs-form" id="heroYear" autocomplete="off"><label class="sr-only" for="heroYearInput">Your birth year</label><input id="heroYearInput" type="number" inputmode="numeric" min="1960" placeholder="1990" aria-describedby="wa-title"><button class="wa-action primary" type="submit">Show my world →</button></form>
+  <a class="hs-quiet" id="wa-daily" href="#daily">Today's challenge</a>
   <p class="hs-preview" id="heroPreview" hidden aria-live="polite"></p>
 </section>
     <div class="card daily-card" id="dailyCard" hidden></div>
@@ -295,11 +295,11 @@
 <script src="vendor/topojson.min.js?v=25cd02ae486c"></script>
 <script src="countries/slugs.js?v=04ac6f5ba46c"></script>
 <script src="contact.js?v=eb3a85e805dd"></script>
-<script src="app.js?v=8a54fa495033"></script>
+<script src="app.js?v=91f130a2a221"></script>
 <script src="where.js?v=59740ca70c63"></script>
-<script src="timeline.js?v=bf6b33a414fe"></script>
+<script src="timeline.js?v=579f4234d833"></script>
 <script src="quiz.js?v=1c840bf2a63d"></script>
-<script src="game.js?v=7cb6ddb662d9"></script>
+<script src="game.js?v=e8ed41fa0312"></script>
 <script src="born.js?v=37eb533d5631"></script>
 <script src="stream.js?v=262cda3a9001"></script>
 <script>
@@ -316,7 +316,7 @@
   });
 })();
 </script>
-<script src="experience.js?v=7e8be02f102e" defer></script>
+<script src="experience.js?v=0a94cb524b14" defer></script>
 <script src="play-design.js?v=cba0b0517033" defer></script>
 <script src="analytics-events.js?v=cfe3bd1781cd" defer></script>
 <script src="/visual-preview.js?v=70d4194024bf" defer></script></body>
