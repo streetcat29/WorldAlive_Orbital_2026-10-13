@@ -318,6 +318,7 @@
         <div class="gm-answer-heading"><span class="gm-answer-icon" aria-hidden="true">${correct ? '✓' : '✕'}</span><b>${verdict}</b></div>
         <p class="gm-your-choice">You chose: ${choice === 'more' ? 'More people' : 'Fewer people'}.</p>
         <p class="gm-answer-explanation">${explanation}</p>
+        <a href="${G.left.k === 'city' || G.right.k === 'city' ? '/learn/urban-and-administrative-population/' : '/learn/live-population-counters/'}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">${G.left.k === 'city' || G.right.k === 'city' ? 'How city boundaries affect this answer' : 'How population estimates work'} ↗ (new tab)</a>
         <button type="button" class="gm-next" id="gmNext">Next round <span aria-hidden="true">→</span></button>
       </section>`);
     const announcement = el('gmAnnouncement');
@@ -425,24 +426,24 @@
       </div>`;
     el('gmShare2').onclick = e => copy(
       `World Alive — Daily ${new Date().toISOString().slice(0, 10)}\n` +
-      `${G.score}/10 ${grid}\nStreak ${G.stats.dailyStreak}`, e.target);
+      `${G.score}/10 ${grid}\nStreak ${G.stats.dailyStreak}\nhttps://www.theworldalive.com/#daily`, e.target);
     el('gmEnd').onclick = () => { G.mode = 'endless'; syncTabs(); startEndless(); };
     el('gmHud').innerHTML = hud();
   }
 
   function copy(text, btn) {
-    const done = () => {
+    const done = (success) => {
       if (!btn) return;
-      const t = btn.textContent; btn.textContent = 'Copied ✓';
+      const t = btn.textContent; btn.textContent = success ? 'Copied ✓' : 'Copy unavailable';
       setTimeout(() => { btn.textContent = t; }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, done);
+      navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
     } else {
       const ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      ta.remove(); done();
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+      ta.remove();
     }
   }
 
@@ -492,6 +493,7 @@
 
   /* ── open / close ────────────────────────────────────────────── */
   function open(opt) {
+    if (opt && opt.daily) G.mode = "daily";
     if (window.WPQUIZ) window.WPQUIZ.stop();
     const wp = W();
     let wrap = el('gameWrap');

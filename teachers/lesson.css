@@ -1,0 +1,25 @@
+.wa-learn main,.wa-learn .learn-header,.wa-learn .learn-footer{max-width:48rem;margin:auto;padding:1.2rem}
+.wa-learn h1,.wa-learn h2{line-height:1.12;text-wrap:balance}
+.wa-learn h1{font-size:clamp(2rem,6vw,3.8rem);margin:.35em 0}
+.label,.source,.hint{font-size:.92rem;color:var(--learn-muted)}
+.label{font-weight:750;color:var(--learn-accent);letter-spacing:.04em}
+.intro nav,.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.wa-learn button{font:inherit;background:var(--learn-accent);color:var(--learn-bg);font-weight:650;border:0;border-radius:.5rem;padding:.65rem 1rem;cursor:pointer}
+.wa-learn article,#answers{border-top:1px solid var(--learn-line);margin-top:2rem;padding-top:1rem}
+dl{background:var(--learn-panel);padding:1.2rem;border-radius:.8rem}
+dt{font-weight:750;font-size:1.3em;font-variant-numeric:tabular-nums}
+dd{margin:0}dd+dt{margin-top:.7rem}
+li{margin-bottom:1em}
+@media print{
+ @page{margin:16mm}
+ html .wa-learn,html .wa-learn *{color:black!important;background:white!important;font:11pt/1.35 system-ui;box-shadow:none!important}
+ .wa-learn main{padding:0;max-width:none}
+ .wa-learn header,.intro,.wa-learn footer,.learn-skip,body[data-print="students"] #answers,body[data-print="key"] article{display:none!important}
+ .wa-learn article,#answers{border:0;margin:0;padding:0}
+ body:not([data-print="key"]) article+article,body:not([data-print]) #answers{break-before:page}
+ html .wa-learn h2{font-size:20pt;font-weight:bold}
+ html .wa-learn h3,html .wa-learn strong,html .wa-learn dt{font-weight:bold}
+ .wa-learn dl{border:1px solid #999;padding:10pt}
+ .wa-learn li{padding-bottom:36pt;border-bottom:1px solid #aaa}
+ .wa-learn .source:after,#answers:after{display:block;content:"www.theworldalive.com/teachers/";margin-top:8pt}
+}
