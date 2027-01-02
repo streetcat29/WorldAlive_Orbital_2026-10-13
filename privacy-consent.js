@@ -1,5 +1,5 @@
 /* World Alive: BASIC opt-in analytics. No Google tag, queue or pings before grant.
- * Only installer-attested, input-free /about/ and /methodology/ are eligible.
+ * Only installer-attested, input-free /methodology/ is eligible.
  * This is NOT an advertising CMP. Enhanced Measurement needs owner review.
  */
 (() => {
@@ -11,7 +11,6 @@
   const DISABLE = 'ga-disable-' + ID;
   const source = document.currentScript;
   const routes = Object.freeze({
-    '/about/': ['about', 'About World Alive'],
     '/methodology/': ['methodology', 'Sources and methods | World Alive']
   });
   const entryPath = location.pathname;
@@ -149,7 +148,7 @@
     const blocked = signalDenied();
     accept.disabled = blocked;
     status.textContent = blocked ? 'Analytics is off: Global Privacy Control or Do Not Track is enabled. This overrides any earlier opt-in.' :
-      choice === 'granted' ? 'Preference: analytics allowed on the two eligible editorial pages only. This page ' + (eligible() ? 'is eligible.' : 'is not measured.') :
+      choice === 'granted' ? 'Preference: analytics allowed on the eligible Sources & methods page only. This page ' + (eligible() ? 'is eligible.' : 'is not measured.') :
         'Analytics is off. All site features work without it.';
   }
   function closePanel() {
@@ -213,7 +212,7 @@
     panel.setAttribute('aria-labelledby', 'wa-consent-heading');
     const heading = document.createElement('h2'); heading.id = 'wa-consent-heading'; heading.tabIndex = -1; heading.textContent = 'Optional analytics';
     const text = document.createElement('p');
-    text.textContent = 'Allow Google Analytics cookies on About and Sources & methods only? No analytics runs on the homepage, Watch or personal experiences. Rejecting is equally easy and does not affect features. Advertising stays off.';
+    text.textContent = 'Allow Google Analytics cookies on the Sources & methods page only? No analytics runs on the homepage, Watch or personal experiences. Rejecting is equally easy and does not affect features. Advertising stays off.';
     const actions = document.createElement('div'); actions.className = 'wa-consent-actions';
     const reject = document.createElement('button'); reject.type = 'button'; reject.id = 'wa-consent-reject'; reject.textContent = 'Reject analytics';
     accept = document.createElement('button'); accept.type = 'button'; accept.id = 'wa-consent-accept'; accept.textContent = 'Allow analytics';
@@ -224,7 +223,7 @@
     reject.addEventListener('click', deny); accept.addEventListener('click', grant);
     panel.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); deny(); } });
     describe();
-    // Nonmodal footer prompt only on the two eligible pages; never cover Watch.
+    // Nonmodal footer prompt only on the eligible page; never cover Watch.
     if (choice === null && eligible() && !signalDenied()) { panel.hidden = false; toggle.setAttribute('aria-expanded', 'true'); }
     start();
   };
